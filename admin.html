@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROYAL PLAY - Admin</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#10100e;
+color:white;
+font-family:Arial;
+}
+header{
+background:#1c1a14;
+padding:22px;
+border-bottom:1px solid #927333;
+}
+header h2{color:#e8c66d;margin:0}
+.container{padding:18px;max-width:900px;margin:auto}
+.card{
+background:#211f18;
+border:1px solid #68552d;
+padding:18px;
+border-radius:12px;
+margin-bottom:17px;
+}
+h3{color:#e8c66d;margin-top:0}
+input,button{
+width:100%;
+padding:13px;
+margin:7px 0;
+border-radius:7px;
+border:1px solid #62532f;
+font-size:15px;
+}
+input{background:#15140f;color:white}
+button{
+background:#d6b45d;
+color:#17130b;
+font-weight:bold;
+cursor:pointer;
+}
+.stats{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+.stat{
+background:#302918;
+padding:17px;
+border-radius:9px;
+text-align:center;
+}
+.stat strong{
+display:block;
+color:#edcd78;
+font-size:24px;
+margin-top:10px;
+}
+table{width:100%;border-collapse:collapse}
+th,td{
+padding:12px 5px;
+border-bottom:1px solid #48402b;
+text-align:center;
+font-size:13px;
+}
+.danger{background:#8c3434;color:white}
+small{color:#aaa}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>👑 ROYAL PLAY</h2>
+<p>لوحة تحكم المدير</p>
+</header>
+
+<div class="container">
+
+<div class="stats">
+<div class="stat">
+عدد الحسابات
+<strong id="usersCount">0</strong>
+</div>
+<div class="stat">
+إجمالي النقاط
+<strong id="totalPoints">0</strong>
+</div>
+</div>
+
+<div class="card">
+<h3>➕ إنشاء حساب لاعب</h3>
+
+<input id="username" placeholder="اسم المستخدم">
+<input id="password" type="password" placeholder="كلمة المرور">
+<input id="initialPoints" type="number" placeholder="رصيد النقاط">
+
+<button onclick="createUser()">إنشاء الحساب</button>
+</div>
+
+<div class="card">
+<h3>💎 إدارة أرصدة اللاعبين</h3>
+
+<input id="targetUser" placeholder="اسم المستخدم">
+<input id="amount" type="number" placeholder="عدد النقاط">
+
+<button onclick="changePoints(1)">إضافة نقاط</button>
+<button onclick="changePoints(-1)">خصم نقاط</button>
+</div>
+
+<div class="card">
+<h3>👥 حسابات اللاعبين</h3>
+
+<div style="overflow-x:auto">
+<table>
+<thead>
+<tr>
+<th>الاسم</th>
+<th>الرصيد</th>
+<th>الحالة</th>
+<th>الإجراء</th>
+</tr>
+</thead>
+<tbody id="usersTable"></tbody>
+</table>
+</div>
+</div>
+
+<div class="card">
+<h3>📋 سجل العمليات</h3>
+<div id="logs"><small>لا توجد عمليات بعد</small></div>
+</div>
+
+</div>
+
+<script>
+/*
+واجهة تجريبية فقط.
+لا تخزن كلمات المرور أو الأرصدة الحقيقية هنا.
+*/
+
+let users=[];
+
+function createUser(){
+let name=document.getElementById("username").value.trim();
+let password=document.getElementById("password").value;
+let points=Number(document.getElementById("initialPoints").value);
+
+if(!name || !password || !Number.isFinite(points) || points<0){
+alert("يرجى إدخال البيانات بشكل صحيح");
+return;
+}
+
+if(users.some(u=>u.name===name)){
+alert("اسم المستخدم موجود");
+return;
+}
+
+users.push({
+name:name,
+points:points,
+active:true
+});
+
+log("إنشاء حساب: "+name);
+render();
+
+document.getElementById("username").value="";
+document.getElementById("password").value="";
+document.getElementById("initialPoints").value="";
+}
+
+function changePoints(direction){
+let name=document.getElementById("targetUser").value.trim();
+let amount=Number(document.getElementById("amount").value);
+
+let user=users.find(u=>u.name===name);
+
+if(!user || !Number.isFinite(amount) || amount<=0){
+alert("تحقق من اسم الحساب وعدد النقاط");
+return;
+}
+
+if(!user.active){
+alert("الحساب مجمد");
+return;
+}
+
+if(direction<0 && user.points<amount){
+alert("الرصيد غير كافٍ");
+return;
+}
+
+user.points+=amount*direction;
+
+log((direction>0?"إضافة ":"خصم ")+amount+" نقطة للحساب "+name);
+render();
+}
+
+function toggleUser(name){
+let user=users.find(u=>u.name===name);
+if(!user)return;
+
+user.active=!user.active;
+log((user.active?"تفعيل ":"تجميد ")+name);
+render();
+}
+
+function render(){
+document.getElementById("usersCount").textContent=users.length;
+
+document.getElementById("totalPoints").textContent=
+users.reduce((sum,u)=>sum+u.points,0).toLocaleString();
+
+document.getElementById("usersTable").innerHTML=
+users.map(u=>`
+<tr>
+<td>${escapeHTML(u.name)}</td>
+<td>${u.points.toLocaleString()}</td>
+<td>${u.active?"نشط":"مجمد"}</td>
+<td>
+<button class="danger" onclick="toggleUser('${escapeJS(u.name)}')">
+${u.active?"تجميد":"تفعيل"}
+</button>
+</td>
+</tr>
+`).join("");
+}
+
+function log(message){
+let box=document.getElementById("logs");
+if(box.innerHTML.includes("لا توجد عمليات"))box.innerHTML="";
+let item=document.createElement("p");
+item.textContent=new Date().toLocaleString("ar")+" — "+message;
+box.prepend(item);
+}
+
+function escapeHTML(s){
+return s.replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function escapeJS(s){
+return s.replace(/\\/g,"\\\\").replace(/'/g,"\\'");
+}
+
+render();
+</script>
+
+</body>
+</html>
