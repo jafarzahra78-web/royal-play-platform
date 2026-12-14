@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10100e">
+<title>ROYAL PLAY</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:#10100e;
+color:#fff;
+}
+header{
+background:#191914;
+padding:17px 20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #725a25;
+}
+.logo{
+font-size:25px;
+font-weight:bold;
+color:#e9c66c;
+letter-spacing:1px;
+}
+.login{
+background:#d6ad4e;
+color:#17130b;
+border:0;
+padding:10px 18px;
+border-radius:7px;
+font-weight:bold;
+}
+.balance{
+background:#242117;
+margin:15px;
+padding:17px;
+border:1px solid #80672e;
+border-radius:10px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+.balance strong{color:#e8c56a;font-size:20px}
+nav{
+display:flex;
+overflow-x:auto;
+gap:10px;
+padding:12px;
+background:#191914;
+}
+nav button{
+white-space:nowrap;
+background:#302a1a;
+border:1px solid #655329;
+color:#f1d68b;
+padding:12px 19px;
+border-radius:7px;
+}
+.hero{
+margin:15px;
+padding:35px 20px;
+border-radius:13px;
+background:linear-gradient(120deg,#51401a,#17140c 75%);
+text-align:center;
+border:1px solid #987b36;
+}
+.hero h1{
+color:#f2d17b;
+font-size:28px;
+margin-bottom:12px;
+}
+.hero p{color:#ddd2b3;line-height:1.8}
+.section-title{
+padding:20px 17px 10px;
+font-size:21px;
+color:#edcf80;
+}
+.categories{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+padding:12px;
+}
+.category{
+background:#211f18;
+border:1px solid #574825;
+border-radius:11px;
+padding:24px 10px;
+text-align:center;
+}
+.category .icon{font-size:35px;margin-bottom:12px}
+.category h3{color:#f0d18a;font-size:17px}
+.category p{font-size:12px;color:#aaa;margin-top:7px}
+.games{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+padding:12px;
+}
+.game{
+background:#211f18;
+border:1px solid #514325;
+border-radius:10px;
+overflow:hidden;
+text-align:center;
+}
+.game-art{
+height:115px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:52px;
+background:linear-gradient(140deg,#58471e,#211b10);
+}
+.game h3{padding:13px;color:#e9ce86}
+footer{
+text-align:center;
+padding:30px 10px;
+color:#777;
+font-size:12px;
+}
+.notice{
+margin:15px;
+padding:12px;
+background:#211f18;
+border-radius:8px;
+color:#c6b98e;
+font-size:12px;
+line-height:1.7;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">👑 ROYAL PLAY</div>
+<button class="login" onclick="alert('تسجيل الدخول قريباً')">دخول اللاعبين</button>
+</header>
+
+<div class="balance">
+<div>
+رصيد النقاط الافتراضية
+<strong id="points">1000</strong>
+</div>
+<span>💎 POINTS</span>
+</div>
+
+<nav>
+<button>الرئيسية</button>
+<button>الكازينو</button>
+<button>ألعاب السلوت</button>
+<button>الألعاب الرياضية</button>
+<button>الألعاب المباشرة</button>
+</nav>
+
+<section class="hero">
+<h1>مرحباً بك في ROYAL PLAY</h1>
+<p>
+عالم الترفيه والألعاب الافتراضية.<br>
+استمتع بتجربة ألعاب متنوعة باستخدام النقاط الافتراضية.
+</p>
+</section>
+
+<h2 class="section-title">🎰 أقسام الألعاب</h2>
+
+<div class="categories">
+<div class="category">
+<div class="icon">🎰</div>
+<h3>ألعاب السلوت</h3>
+<p>ألعاب الرموز والبكرات</p>
+</div>
+
+<div class="category">
+<div class="icon">🎡</div>
+<h3>الروليت</h3>
+<p>ألعاب الحظ الافتراضية</p>
+</div>
+
+<div class="category">
+<div class="icon">🃏</div>
+<h3>ألعاب الورق</h3>
+<p>تجارب ورقية تفاعلية</p>
+</div>
+
+<div class="category">
+<div class="icon">⚽</div>
+<h3>الرياضة</h3>
+<p>توقعات رياضية تجريبية</p>
+</div>
+</div>
+
+<h2 class="section-title">⭐ ألعاب مميزة</h2>
+
+<div class="games">
+<div class="game">
+<div class="game-art">🌳</div>
+<h3>Golden Tree</h3>
+</div>
+
+<div class="game">
+<div class="game-art">💎</div>
+<h3>Diamond Slots</h3>
+</div>
+
+<div class="game">
+<div class="game-art">🍒</div>
+<h3>Lucky Fruits</h3>
+</div>
+
+<div class="game">
+<div class="game-art">👑</div>
+<h3>Royal Fortune</h3>
+</div>
+</div>
+
+<div class="notice">
+هذه منصة ترفيهية تجريبية تستخدم نقاطاً افتراضية فقط.
+النقاط غير قابلة للبيع أو السحب أو التحويل إلى أموال.
+</div>
+
+<footer>
+ROYAL PLAY © 2026
+<br><br>
+Virtual Entertainment Platform
+</footer>
+
+</body>
+</html>
